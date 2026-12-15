@@ -1,0 +1,455 @@
+
+/* =========================================
+   FONTES
+========================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800;900&display=swap');
+
+/* =========================================
+   VARIÁVEIS E TEMA
+========================================= */
+
+:root {
+    --bg: #e8efee;
+    --card: #fbfdfc;
+    --ink: #2b1a3a;
+    --mute: #5d5068;
+    --line: #c6d3d1;
+
+    --acc: #2b1a3a;
+    --accink: #fbfdfc;
+
+    --ouro: #e0a526;
+
+    --ok: #1d6b4f;
+    --okbg: #d6efe4;
+
+    --bad: #a3303e;
+    --badbg: #f6dde0;
+
+    color-scheme: light;
+
+    box-sizing: border-box;
+
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+
+/* =========================================
+   TEMA ESCURO
+========================================= */
+
+@media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+        --bg: #171222;
+        --card: #241c35;
+        --ink: #f1ecf7;
+        --mute: #b5a9c4;
+        --line: #3c3150;
+
+        --acc: #e0a526;
+        --accink: #1d1428;
+
+        --ok: #7fd8b0;
+        --okbg: #18362c;
+
+        --bad: #f0909b;
+        --badbg: #3d1d27;
+
+        color-scheme: dark;
+    }
+}
+
+:root[data-theme="dark"] {
+    --bg: #171222;
+    --card: #241c35;
+    --ink: #f1ecf7;
+    --mute: #b5a9c4;
+    --line: #3c3150;
+
+    --acc: #e0a526;
+    --accink: #1d1428;
+
+    --ok: #7fd8b0;
+    --okbg: #18362c;
+
+    --bad: #f0909b;
+    --badbg: #3d1d27;
+
+    color-scheme: dark;
+}
+
+
+/* =========================================
+   CONFIGURAÇÕES GERAIS
+========================================= */
+
+*,
+*::before,
+*::after {
+    box-sizing: inherit;
+}
+
+html {
+    scroll-padding-top: env(safe-area-inset-top, 0px);
+}
+
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+
+    font: 17px/1.55 "Poppins", system-ui, sans-serif;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0 0 auto;
+
+    height: env(safe-area-inset-top, 0px);
+
+    background: var(--bg);
+    z-index: 10;
+}
+
+
+/* =========================================
+   ESTRUTURA PRINCIPAL
+========================================= */
+
+.wrap {
+    max-width: 640px;
+    margin: 0 auto;
+    padding: 16px;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    gap: 12px;
+    flex-wrap: wrap;
+
+    padding: 8px 0 16px;
+}
+
+
+/* =========================================
+   LOGO E PONTUAÇÃO
+========================================= */
+
+.logo {
+    font: 800 1.15rem/1.2 "Poppins", sans-serif;
+}
+
+
+.hud {
+    display: flex;
+    gap: 16px;
+
+    font-size: 0.95rem;
+    color: var(--mute);
+}
+
+.hud b {
+    color: var(--ink);
+}
+
+
+/* =========================================
+   TÍTULOS
+========================================= */
+
+h1,
+h2 {
+    font-family: "Poppins", sans-serif;
+    font-weight: 800;
+    line-height: 1.15;
+    margin: 0 0 12px;
+}
+
+
+h1 {
+    font-size: clamp(2rem, 8vw, 2.9rem);
+}
+
+h2 {
+    font-size: 1.5rem;
+}
+
+
+/* =========================================
+   CARTÕES E TEXTOS
+========================================= */
+
+.card {
+    background: var(--card);
+
+    border: 1px solid var(--line);
+    border-radius: 14px;
+
+    padding: 24px;
+}
+
+
+.cover-image {
+    display: block;
+    width: 100%;
+    max-height: 270px;
+    object-fit: cover;
+    border-radius: 12px;
+    margin-bottom: 22px;
+}
+
+
+.question-image {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    border-radius: 12px;
+    margin-bottom: 20px;
+    border: 1px solid var(--line);
+}
+
+
+p {
+    margin: 0 0 14px;
+    max-width: 62ch;
+}
+
+.note {
+    font-size: 0.92rem;
+    color: var(--mute);
+
+    border-left: 4px solid var(--ouro);
+    padding-left: 12px;
+}
+
+.meta {
+    color: var(--mute);
+    font-size: 0.95rem;
+
+    margin-bottom: 6px;
+}
+
+
+/* =========================================
+   BOTÕES
+========================================= */
+
+.btn {
+    font: 600 1rem "Poppins", system-ui, sans-serif;
+
+    background: var(--acc);
+    color: var(--accink);
+
+    border: 0;
+    border-radius: 10px;
+
+    padding: 13px 20px;
+
+    cursor: pointer;
+    min-height: 48px;
+}
+
+.btn:hover {
+    filter: brightness(1.1);
+}
+
+
+/* =========================================
+   ALTERNATIVAS DAS PERGUNTAS
+========================================= */
+
+.opts {
+    display: grid;
+    gap: 10px;
+
+    margin: 18px 0;
+}
+
+.opt {
+    font: inherit;
+    text-align: left;
+
+    background: var(--card);
+    color: var(--ink);
+
+    border: 2px solid var(--line);
+    border-radius: 10px;
+
+    padding: 13px 16px;
+
+    cursor: pointer;
+    min-height: 48px;
+}
+
+.opt:hover:not(:disabled) {
+    border-color: var(--ink);
+}
+
+.opt:disabled {
+    cursor: default;
+}
+
+.opt.right {
+    border-color: var(--ok);
+    background: var(--okbg);
+}
+
+.opt.wrong {
+    border-color: var(--bad);
+    background: var(--badbg);
+}
+
+
+/* =========================================
+   ACESSIBILIDADE
+========================================= */
+
+:focus-visible {
+    outline: 3px solid var(--ouro);
+    outline-offset: 2px;
+}
+
+
+/* =========================================
+   FEEDBACK DAS RESPOSTAS
+========================================= */
+
+.fb {
+    border-radius: 10px;
+    padding: 14px 16px;
+
+    margin-bottom: 16px;
+}
+
+.fb.right {
+    background: var(--okbg);
+    color: var(--ink);
+}
+
+.fb.wrong {
+    background: var(--badbg);
+    color: var(--ink);
+}
+
+.fb strong {
+    display: block;
+    margin-bottom: 2px;
+}
+
+
+/* =========================================
+   BARRA DE PROGRESSO
+========================================= */
+
+.bar {
+    height: 6px;
+
+    background: var(--line);
+    border-radius: 3px;
+
+    margin-bottom: 18px;
+    overflow: hidden;
+}
+
+.bar i {
+    display: block;
+
+    height: 100%;
+    background: var(--c, var(--ouro));
+}
+
+
+/* =========================================
+   CARIMBOS DO ÁLBUM
+========================================= */
+
+
+.stamp {
+    border: 3px dashed var(--c);
+    border-radius: 12px;
+
+    padding: 14px 16px;
+
+    background: color-mix(
+        in srgb,
+        var(--c) 14%,
+        var(--card)
+    );
+
+    transform: rotate(-1.5deg);
+}
+
+.stamp b {
+    font-family: "Poppins", sans-serif;
+    font-weight: 700;
+    font-size: 1.15rem;
+    display: block;
+}
+
+.stamp.off {
+    border-color: var(--line);
+    background: transparent;
+    color: var(--mute);
+}
+
+
+/* =========================================
+   ÁLBUM DE TRADIÇÕES
+========================================= */
+
+.album {
+    display: grid;
+    gap: 14px;
+
+    margin: 16px 0 22px;
+}
+
+.big {
+    font: clamp(2.4rem, 10vw, 3.4rem)/1 "Poppins", sans-serif;
+    margin: 4px 0 14px;
+}
+
+
+/* =========================================
+   ANIMAÇÕES
+========================================= */
+
+.stamp.pop {
+    animation: pop 0.5s ease-out;
+}
+
+@keyframes pop {
+    from {
+        transform: scale(1.25) rotate(-8deg);
+        opacity: 0;
+    }
+
+    to {
+        transform: rotate(-1.5deg);
+        opacity: 1;
+    }
+}
+
+
+/* =========================================
+   RESPONSIVIDADE
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+    .stamp.pop {
+        animation: none;
+    }
+}
+
+@media (min-width: 560px) {
+    .album {
+        grid-template-columns: 1fr 1fr;
+    }
+}
