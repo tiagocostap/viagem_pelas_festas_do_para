@@ -452,4 +452,41 @@ p {
     .album {
         grid-template-columns: 1fr 1fr;
     }
+    /* =========================================
+   FONTES E REFERÊNCIAS
+========================================= */
+
+.references {
+    display: grid;
+    gap: 16px;
+    margin: 22px 0;
+    text-align: left;
+}
+
+.references section {
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 16px;
+}
+
+.references h2 {
+    font-size: 1.1rem;
+    margin-bottom: 10px;
+}
+
+.references p {
+    font-size: 0.9rem;
+    margin: 10px 0 5px;
+}
+
+.references a {
+    display: inline-block;
+    color: var(--ink);
+    font-weight: 700;
+    font-size: 0.9rem;
+    text-decoration: underline;
+    margin-bottom: 8px;
+}
+
 }
