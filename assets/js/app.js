@@ -135,10 +135,15 @@ function home() {
                 Começar a viagem
             </button>
 
+            <button class="btn" id="refs">
+                 Fontes e referências
+            </button>
+
         </div>
     `;
 
     document.querySelector("#go").onclick = () => phase(0);
+    document.querySelector("#refs").onclick = referencias;
 }
 
 
@@ -419,6 +424,130 @@ function end() {
     `;
 
     document.querySelector("#re").onclick = home;
+}
+
+function referencias() {
+    hud.innerHTML = "";
+
+    app.innerHTML = `
+        <div class="card">
+
+            <h1>Fontes e referências</h1>
+
+            <p>
+                As informações deste jogo foram fundamentadas
+                em documentos institucionais e pesquisas sobre
+                as manifestações culturais e populares do Pará.
+            </p>
+
+            <div class="references">
+
+                <section>
+                    <h2>Círio de Nazaré</h2>
+
+                    <p>
+                        IPHAN — Dossiê de registro do Círio de Nazaré.
+                    </p>
+
+                    <a href="https://bcr.iphan.gov.br/documentos-do-process/dossie-de-registro-cirio-de-nazare/"
+                       target="_blank" rel="noopener noreferrer">
+                        Consultar dossiê do IPHAN
+                    </a>
+
+                    <p>
+                        IPHAN — Patrimônio Imaterial no Pará.
+                    </p>
+
+                    <a href="https://www.gov.br/iphan/pt-br/superintendencias/para/patrimonio-mundial"
+                       target="_blank" rel="noopener noreferrer">
+                        Consultar informações sobre o Círio
+                    </a>
+                </section>
+
+                <section>
+                    <h2>Carimbó</h2>
+
+                    <p>
+                        IPHAN — Dossiê de registro do Carimbó.
+                    </p>
+
+                    <a href="https://bcr.iphan.gov.br/documentos-do-process/dossie-de-registro-carimbo/"
+                       target="_blank" rel="noopener noreferrer">
+                        Consultar dossiê do IPHAN
+                    </a>
+
+                    <p>
+                        IPHAN — Registro do Carimbó como
+                        Patrimônio Cultural do Brasil.
+                    </p>
+
+                    <a href="https://bcr.iphan.gov.br/acoes-de-salvaguarda/registro-do-carimbo-como-patrimonio-cultural-do-brasil/"
+                       target="_blank" rel="noopener noreferrer">
+                        Consultar registro cultural
+                    </a>
+                </section>
+
+                <section>
+                    <h2>Marujada de São Benedito</h2>
+
+                    <p>
+                        IPHAN — Marujadas de São Benedito no Pará.
+                    </p>
+
+                    <a href="https://bcr.iphan.gov.br/bens-culturais/marujadas-de-sao-benedito/"
+                       target="_blank" rel="noopener noreferrer">
+                        Consultar informações e dossiê
+                    </a>
+
+                    <p>
+                        IPHAN — Reconhecimento como Patrimônio
+                        Cultural do Brasil.
+                    </p>
+
+                    <a href="https://www.gov.br/iphan/pt-br/assuntos/noticias/marujadas-de-sao-benedito-o-para-sao-reconhecidas-como-patrimonio-cultural-do-brasil"
+                       target="_blank" rel="noopener noreferrer">
+                        Consultar notícia do IPHAN
+                    </a>
+                </section>
+
+                <section>
+                    <h2>Festas juninas paraenses</h2>
+
+                    <p>
+                        Fundação Cultural do Pará — Arraial de
+                        Todos os Santos e manifestações juninas.
+                    </p>
+
+                    <a href="https://www.fcp.pa.gov.br/noticia/2653/fundacao-cultural-do-para-abre-arraial-de-todos-os-santos-2026-com-revoada-de-passaros-juninos-na-casa-das-artes"
+                       target="_blank" rel="noopener noreferrer">
+                        Consultar programação cultural
+                    </a>
+
+                    <p>
+                        Fundação Cultural do Pará — Pássaros
+                        Juninos e cordões de bichos.
+                    </p>
+
+                    <a href="https://www.fcp.pa.gov.br/noticia/2666/passaros-juninos-invadem-arraial-de-todos-os-santos"
+                       target="_blank" rel="noopener noreferrer">
+                        Consultar informações sobre os folguedos
+                    </a>
+                </section>
+
+            </div>
+
+            <p class="note">
+                Acesso às fontes em: 17 de dezembro de 2026.
+            </p>
+
+            <button class="btn" id="back">
+                Voltar ao início
+            </button>
+
+        </div>
+    `;
+
+    document.querySelector("#back").onclick = home;
 }
 
 
